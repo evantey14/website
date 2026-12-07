@@ -1,0 +1,64 @@
+[
+  {
+    "title": "Model Golf",
+    "summary": "Code golf, but with LLM prompts. Made with [Neil Patil](https://neilpatil.me).",
+    "date": "2026-01-01",
+    "link": "https://model.golf/"
+  },
+  {
+    "title": "CYSLF",
+    "summary": "A CLI tool for forming balanced teams for [Cambridge Youth Soccer](https://www.cambridgeyouthsoccer.org/) from registration data, coach evaluations, and parent requests.",
+    "date": "2022-05-17",
+    "link": "https://github.com/evantey14/cyslf"
+  },
+  {
+    "title": "ESPider",
+    "summary": "The bones for a new [ESP](https://esp.mit.edu) website.",
+    "date": "2020-09-22",
+    "link": "https://github.com/evantey14/espider"
+  },
+  {
+    "title": "Pro Set",
+    "summary": "A live multiplayer card game similar to [Set](https://setwithfriends.com/).",
+    "date": "2020-07-20",
+    "link": "http://proset.evantey.me"
+  },
+  {
+    "title": "Consensus",
+    "summary": "A live classroom tool for keeping students and teachers in sync by tracking student confusion.",
+    "date": "2020-06-11",
+    "link": "http://consensus.evantey.me"
+  },
+  {
+    "title": "Cipher Solver",
+    "summary": "A substitution cipher solver based on bigram likelihood with MCMC.",
+    "date": "2020-05-08",
+    "link": "https://github.com/evantey14/cipher",
+    "hidden": true
+  },
+  {
+    "title": "Resume Builder",
+    "summary": "A modular LaTeX resume builder for quickly making custom resumes for different opportunities.",
+    "date": "2020-03-25",
+    "link": "https://github.com/evantey14/resume-builder"
+  },
+  {
+    "title": "VRT",
+    "summary": "A telescope with a VR mode for use on cloudy nights.",
+    "date": "2018-05-20",
+    "link": "https://github.com/evantey14/vrt"
+  },
+  {
+    "title": "3D Scanner",
+    "summary": "Most of a 3D scanner using a camera, laser, and FPGA.",
+    "date": "2016-12-14",
+    "link": "https://github.com/evantey14/3dscanner",
+    "hidden": true
+  },
+  {
+    "title": "Align",
+    "summary": "A haptic feedback system to help correct back posture with flex sensors.",
+    "date": "2016-02-20",
+    "link": "https://devpost.com/software/align"
+  }
+]

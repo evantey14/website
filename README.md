@@ -1,32 +1,23 @@
-<p align="center"><a href="https://wowchemy.com" target="_blank" rel="noopener"><img src="https://wowchemy.com/img/logo_200px.png" alt="Wowchemy Website Builder"></a></p>
+# website
 
-# Academic Template for [Hugo](https://github.com/gohugoio/hugo)
+Personal site, built with [Eleventy](https://www.11ty.dev/) and served by GitHub Pages from the `docs/` folder on `master`.
 
-The Hugo **Academic Resumé Template** empowers you to create your job-winning online resumé and showcase your academic publications.
+```sh
+npm install
+npm start       # dev server at http://localhost:8080
+npm run build   # clears docs/ and rebuilds it
+```
 
-[Check out the latest demo](https://academic-demo.netlify.app) of what you'll get in less than 10 minutes, or [view the showcase](https://wowchemy.com/user-stories/).
+## Publishing
 
-[**Wowchemy**](https://wowchemy.com) makes it easy to create a beautiful website for free. Edit your site in Markdown, Jupyter, or RStudio (via Blogdown), generate it with Hugo, and deploy with GitHub or Netlify. Customize anything on your site with widgets, themes, and language packs.
+GitHub Pages serves `docs/` as-is. Nothing builds on GitHub, so **run `npm run build` and commit `docs/` before you push.** Otherwise the live site won't match `src/`.
 
-- 👉 [**Get Started**](https://wowchemy.com/docs/install/)
-- 📚 [View the **documentation**](https://wowchemy.com/docs/)
-- 💬 [Chat with the **Wowchemy community**](https://discord.gg/z8wNYzb) or [**Hugo community**](https://discourse.gohugo.io)
-- 🐦 Twitter: [@wowchemy](https://twitter.com/wowchemy) [@GeorgeCushen](https://twitter.com/GeorgeCushen) [#MadeWithWowchemy](https://twitter.com/search?q=(%23MadeWithWowchemy%20OR%20%23MadeWithAcademic)&src=typed_query)
-- 💡 [Request a **feature** or report a **bug** for _Wowchemy_](https://github.com/wowchemy/wowchemy-hugo-modules/issues)
-- ⬆️ **Updating Wowchemy?** View the [Update Guide](https://wowchemy.com/docs/update/) and [Release Notes](https://wowchemy.com/updates/)
+## Where things are
 
-## Crowd-funded open-source software
+- `src/_includes/home.njk`: the page
+- `src/_data/`: `teaching.json`, `papers.json`, `projects.json` (summaries can use inline markdown; `"hidden": true` hides a project)
+- `src/css/style.css`: styles
+- `src/CNAME`: custom domain (evantey.com), copied into `docs/`. evantey.me redirects here via a Cloudflare redirect rule.
+- `docs/`: built output, committed so Pages can serve it. Don't edit it by hand.
 
-To help us develop this template and software sustainably under the MIT license, we ask all individuals and businesses that use it to help support its ongoing maintenance and development via sponsorship.
-
-### [❤️ Click here to unlock rewards with sponsorship](https://wowchemy.com/plans/)
-
-## Ecosystem
-
-* **[Wowchemy Admin](https://github.com/wowchemy/wowchemy-admin/):** An admin tool to import publications from BibTeX
-
-[![Screenshot](https://raw.githubusercontent.com/wowchemy/wowchemy-hugo-modules/master/academic.png)](https://wowchemy.com)
-
-<!--
-[![Analytics](https://ga-beacon.appspot.com/UA-78646709-2/academic-kickstart/readme?pixel)](https://github.com/igrigorik/ga-beacon)
--->
+The site is plain HTML and CSS. Keep JavaScript out of the output.

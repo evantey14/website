@@ -1,0 +1,50 @@
+[
+  {
+    "title": "GJ 238 b: A 0.57 Earth Radius Planet Orbiting an M2.5 Dwarf Star at 15.2 pc",
+    "authors": "<b>Tey, E.</b>, Shporer, A., Lin, Z., et al.",
+    "citation": "2024, AJ, 167, 283",
+    "link": "https://arxiv.org/abs/2407.18199",
+    "links": {
+      "arXiv": "https://arxiv.org/abs/2407.18199",
+      "code": "https://github.com/evantey14/toi-486"
+    }
+  },
+  {
+    "title": "Validation of a Third Planet in the LHS 1678 System",
+    "authors": "Silverstein, M. L., Barclay, T., Schlieder, J. E., …, <b>Tey, E.</b>, et al.",
+    "citation": "2024, AJ, 167, 255",
+    "link": "https://arxiv.org/abs/2403.00110",
+    "links": {
+      "arXiv": "https://arxiv.org/abs/2403.00110"
+    }
+  },
+  {
+    "title": "TESS Discovery of Twin Planets near 2:1 Resonance around Early M-Dwarf TOI 4342",
+    "authors": "<b>Tey, E.</b>, Huang, C. X., Kunimoto, M., et al.",
+    "citation": "2023, AJ, 165, 93",
+    "link": "https://arxiv.org/abs/2301.01370",
+    "links": {
+      "arXiv": "https://arxiv.org/abs/2301.01370"
+    }
+  },
+  {
+    "title": "Identifying Exoplanets with Deep Learning. V. Improved Light Curve Classification for TESS Full Frame Image Observations",
+    "authors": "<b>Tey, E.</b>, Moldovan, D., Kunimoto, M., et al.",
+    "citation": "2023, AJ, 165, 95",
+    "link": "https://arxiv.org/abs/2301.01371",
+    "links": {
+      "arXiv": "https://arxiv.org/abs/2301.01371",
+      "code": "https://github.com/mdanatg/Astronet-Triage"
+    }
+  },
+  {
+    "title": "Unsupervised Generative Models for Stellar Spectra",
+    "authors": "<b>Tey, E.</b>",
+    "citation": "2020, MEng thesis, MIT",
+    "link": "https://hdl.handle.net/1721.1/127532",
+    "links": {
+      "thesis": "https://hdl.handle.net/1721.1/127532",
+      "code": "https://github.com/evantey14/spectra-analyzer"
+    }
+  }
+]

@@ -1,6 +1,8 @@
 # IDEs
 .idea/
 
-# Hugo
-/resources/
-public/
+node_modules/
+.DS_Store
+_site/
+TODO.md
+inspiration.md

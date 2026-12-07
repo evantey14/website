@@ -1,0 +1,36 @@
+[
+  {
+    "title": "MIT ESP",
+    "summary": "Classes for middle and high schoolers on how to have conversations, statistical thinking, stargazing, dimensional analysis, and intro astronomy.",
+    "link": "https://esp.mit.edu/teach/teachers/evantey14/bio.html"
+  },
+  {
+    "title": "6.042 Mathematics for Computer Science",
+    "summary": "TA for MIT's intro to discrete math, proofs, and probability.",
+    "link": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+    "meta": "Fall 2019 and Spring 2020"
+  },
+  {
+    "title": "8.02 Electricity and Magnetism",
+    "summary": "TA for MIT's intro physics course on electricity and magnetism.",
+    "link": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/",
+    "meta": "Fall 2016"
+  },
+  {
+    "title": "MIT Spokes",
+    "summary": "Biked across the country and co-taught a neuroscience and machine learning class to kids ages 4 to 18 at Learning Festivals along the way.",
+    "meta": "Summer 2019",
+    "link": "https://www.mitspokes.com/"
+  },
+  {
+    "title": "Full STEAM Ahead",
+    "summary": "Middle school math with MIT when schools went remote at the start of COVID.",
+    "meta": "2020",
+    "link": "https://fullsteam.mit.edu/"
+  },
+  {
+    "title": "Code Your Dreams + TEJI",
+    "summary": "Taught intro to web development to incarcerated people in Maine over Zoom, with [Code Your Dreams](https://www.codeyourdreams.org/) and the [Educational Justice Initiative](https://www.teji.mit.edu/).",
+    "meta": "2022"
+  }
+]
