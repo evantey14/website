@@ -15,7 +15,8 @@
     "title": "ESPider",
     "summary": "The bones for a new [ESP](https://esp.mit.edu) website.",
     "date": "2020-09-22",
-    "link": "https://github.com/evantey14/espider"
+    "link": "https://github.com/evantey14/espider",
+    "hidden": true
   },
   {
     "title": "Pro Set",
