@@ -4,6 +4,7 @@ const md = markdownIt({ html: true, linkify: true });
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/fonts");
   eleventyConfig.addPassthroughCopy("src/favicon.png");
   // GitHub Pages: custom domain, and turn off its Jekyll processing.
   eleventyConfig.addPassthroughCopy("src/CNAME");

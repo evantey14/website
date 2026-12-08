@@ -6,31 +6,14 @@
   <title>{{ title }}</title>
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ fonts or 'https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Merriweather:wght@300;400&display=swap' }}">
-  <link rel="stylesheet" href="{{ stylesheet or '/css/style.css' }}">
-  {%- if preview %}
-  <style>
-    .preview-bar { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 10;
-      display: flex; gap: .25rem; padding: .3rem; border-radius: 999px; background: #070b34;
-      font: 500 .8125rem/1 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(7,11,52,.25); }
-    .preview-bar a { color: #c9c6e4; background: none; padding: .5rem .8rem; border-radius: 999px; text-decoration: none; }
-    .preview-bar a:hover { color: #fff; background: rgba(255,255,255,.1); }
-    .preview-bar a[aria-current] { color: #070b34; background: #fcf3cf; }
-  </style>
-  {%- endif %}
+  {#- Fonts are self-hosted (src/fonts); preload so they start downloading before the CSS is parsed. #}
+  <link rel="preload" href="/fonts/merriweather-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <main>
     {{ content | safe }}
   </main>
-  {%- if preview %}
-  <nav class="preview-bar" aria-label="Style previews">
-    {%- for v in ["quiet", "night", "notebook", "editorial"] %}
-    <a href="/previews/{{ v }}/"{% if page.fileSlug == v %} aria-current="page"{% endif %}>{{ v }}</a>
-    {%- endfor %}
-  </nav>
-  {%- endif %}
 </body>
 </html>
