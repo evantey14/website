@@ -27,6 +27,7 @@ export default function (eleventyConfig) {
   );
 
   return {
+    // GitHub Pages (no workflow) can only serve the repo root or /docs, hence "docs".
     dir: { input: "src", output: "docs" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
