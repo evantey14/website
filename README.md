@@ -1,6 +1,6 @@
 # website
 
-Personal site, built with [Eleventy](https://www.11ty.dev/) and served by GitHub Pages from the `docs/` folder on `master`.
+Personal site, built with [Eleventy](https://www.11ty.dev/) and served by GitHub Pages from the `docs/` folder on `main`.
 
 ```sh
 npm install
