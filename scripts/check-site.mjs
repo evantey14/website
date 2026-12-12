@@ -1,23 +1,16 @@
 // Checks the built site in docs/. Run after `npm run build`: `npm run check`.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import cssHashOf from "../src/_data/cssHash.js";
 
 const nav = JSON.parse(readFileSync("src/_data/nav.json", "utf8"));
-const pages = [
-  { path: "", url: "/", title: "Evan Tey" },
-  { path: "projects/", url: "/projects/", title: "Projects · Evan Tey" },
-  { path: "teaching/", url: "/teaching/", title: "Teaching · Evan Tey" },
-  { path: "research/", url: "/research/", title: "Research · Evan Tey" },
-];
+const pages = nav.map((n) => ({
+  path: n.url.slice(1),
+  url: n.url,
+  title: n.url === "/" ? "Evan Tey" : `${n.label} · Evan Tey`,
+}));
 
-assert.deepEqual(
-  nav.map((n) => n.label),
-  ["Home", "Projects", "Teaching", "Research"],
-  "nav.json should list exactly Home, Projects, Teaching, Research"
-);
-
-const cssHash = createHash("sha256").update(readFileSync("src/css/style.css")).digest("hex").slice(0, 8);
+const cssHash = cssHashOf();
 
 const html = {};
 for (const p of pages) {

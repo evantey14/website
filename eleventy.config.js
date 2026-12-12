@@ -1,6 +1,6 @@
 import markdownIt from "markdown-it";
 
-const md = markdownIt({ html: true, linkify: true });
+const md = markdownIt();
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
@@ -30,7 +30,5 @@ export default function (eleventyConfig) {
   return {
     // GitHub Pages (no workflow) can only serve the repo root or /docs, hence "docs".
     dir: { input: "src", output: "docs" },
-    markdownTemplateEngine: "njk",
-    htmlTemplateEngine: "njk",
   };
 }
