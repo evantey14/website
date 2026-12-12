@@ -31,6 +31,7 @@ for (const p of pages) {
 
   assert.match(doc, new RegExp(`<title>${p.title}</title>`), `title ${where}`);
   assert.ok(doc.includes("Product and engineering at Schoolhouse.world"), `sidebar bio ${where}`);
+  assert.equal((doc.match(/<h1[\s>]/g) || []).length, 1, `exactly one <h1> ${where}`);
   assert.ok(!doc.includes("<script"), `no <script> ${where}`);
 
   const tabs = doc.match(/<nav class="tabs"[\s\S]*?<\/nav>/);

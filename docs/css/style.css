@@ -114,8 +114,6 @@ html { scroll-padding-top: 3.5rem; }
     display: flex;
     flex-direction: column;
     flex: 0 0 15rem;
-    position: sticky;
-    top: 5rem;
     align-self: flex-start;
   }
   .tabs {
@@ -140,7 +138,7 @@ html { scroll-padding-top: 3.5rem; }
 /* Projects */
 .projects-section { margin-top: 4.5rem; }
 
-h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+h2, main h1 { font-size: 1.25rem; margin-bottom: 1rem; }
 
 .projects { list-style: none; margin: 0; padding: 0; }
 
@@ -163,3 +161,9 @@ h3 a { color: var(--heading); text-decoration-color: rgba(43, 47, 119, 0.3); }
 
 .hi-list { margin: 0 0 1rem; padding-left: 1.25rem; }
 .hi-list li { margin: 0.25rem 0; }
+
+/* Only pin the sidebar when the screen is tall enough to show all of it
+   (short landscape phones would otherwise cut off the last tabs). */
+@media (min-width: 48em) and (min-height: 32em) {
+  .sidebar { position: sticky; top: 5rem; }
+}
