@@ -37,18 +37,21 @@ body {
   font: 300 1.0625rem/1.7 "Merriweather", Georgia, serif;
 }
 
-
-h1, h2, h3 {
+h1, h2, h3, .sidebar-name {
   font-family: "Lora", Georgia, serif;
   font-weight: 400;
   color: var(--heading);
   line-height: 1.25;
   margin: 0;
 }
+/* Page titles (Projects, Teaching, Research): clearly above item titles, still below the name. */
+main h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+h3 { font-size: 1.125rem; font-weight: 500; }
+h3 a { color: var(--heading); text-decoration-color: rgba(43, 47, 119, 0.3); }
 
 a {
   color: var(--primary);
-  text-decoration: underline;
   text-decoration-color: rgba(107, 73, 132, 0.35);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -71,7 +74,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .sidebar { display: contents; }
 
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.sidebar-name { margin: 0; font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 400; line-height: 1.2; color: var(--heading); }
+.sidebar-name { font-size: 2rem; line-height: 1.2; }
 .sidebar-bio { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 
 .links { display: flex; gap: 0.25rem; margin-right: -0.3rem; }
@@ -142,9 +145,6 @@ html { scroll-padding-top: 3.5rem; }
 .say-hi { margin-top: 4.5rem; }
 
 /* Lists: projects, teaching, papers */
-h2 { font-size: 1.25rem; margin-bottom: 1rem; }
-/* Page titles (Projects, Teaching, Research): clearly above item titles, still below the name. */
-main h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
 
 .list { list-style: none; margin: 0; padding: 0; }
 
@@ -153,9 +153,6 @@ main h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
   border-top: 1px solid var(--faint);
 }
 .list li:first-child { border-top: 0; }
-
-h3 { font-size: 1.125rem; font-weight: 500; }
-h3 a { color: var(--heading); text-decoration-color: rgba(43, 47, 119, 0.3); }
 
 .list p { margin: 0.15rem 0 0; color: var(--text-soft); font-size: 0.9375rem; }
 .list .meta { color: var(--muted); font-size: 0.8125rem; }

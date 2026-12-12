@@ -1,6 +1,7 @@
 // Checks the built site in docs/. Run after `npm run build`: `npm run check`.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
 const nav = JSON.parse(readFileSync("src/_data/nav.json", "utf8"));
 const pages = [
@@ -15,6 +16,8 @@ assert.deepEqual(
   ["Home", "Projects", "Teaching", "Research"],
   "nav.json should list exactly Home, Projects, Teaching, Research"
 );
+
+const cssHash = createHash("sha256").update(readFileSync("src/css/style.css")).digest("hex").slice(0, 8);
 
 const html = {};
 for (const p of pages) {
@@ -39,9 +42,7 @@ for (const p of pages) {
   assert.ok(!doc.includes("<script"), `no <script> ${where}`);
   const css = doc.match(/<link rel="stylesheet" href="\/css\/style\.css\?v=([0-9a-f]{8})">/);
   assert.ok(css, `stylesheet link carries a ?v= content hash ${where}`);
-  const { createHash } = await import("node:crypto");
-  const want = createHash("sha256").update(readFileSync("src/css/style.css")).digest("hex").slice(0, 8);
-  assert.equal(css[1], want, `?v= matches current style.css ${where}`);
+  assert.equal(css[1], cssHash, `?v= matches current style.css ${where}`);
 
   const tabs = doc.match(/<nav class="tabs"[\s\S]*?<\/nav>/);
   assert.ok(tabs, `nav.tabs present ${where}`);
@@ -52,9 +53,7 @@ for (const p of pages) {
 
 const home = html["/"];
 assert.ok(home.includes('id="hi-heading"'), "Say Hi on home");
-for (const id of ["teaching-heading", "research-heading", "projects-heading"]) {
-  assert.ok(!home.includes(id), `${id} should not be on home`);
-}
+assert.ok(!home.includes('class="list'), "lists live on their own pages, not home");
 assert.ok(home.includes("&#104;&#105;&#64;"), "email stays encoded");
 assert.ok(!home.includes("hi@evantey.com"), "no plain-text email");
 
