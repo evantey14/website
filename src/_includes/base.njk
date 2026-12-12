@@ -14,13 +14,16 @@
 <body>
   <div class="site">
     <aside class="sidebar">
-      {%- if page.url == "/" %}
-      <h1 class="sidebar-name">Evan Tey</h1>
-      {%- else %}
-      <p class="sidebar-name">Evan Tey</p>
-      {%- endif %}
+      {#- Name and icons share a row on phones; on desktop the icons sit under the bio. #}
+      <div class="sidebar-head">
+        {%- if page.url == "/" %}
+        <h1 class="sidebar-name">Evan Tey</h1>
+        {%- else %}
+        <p class="sidebar-name">Evan Tey</p>
+        {%- endif %}
+        {% include "social-links.njk" %}
+      </div>
       <p class="sidebar-bio">Product and engineering at <a href="https://schoolhouse.world">Schoolhouse.world</a>. Formerly <a href="https://tess.mit.edu">exoplanets at MIT</a>.</p>
-      {% include "social-links.njk" %}
       <nav class="tabs" aria-label="Site">
         {%- for item in nav %}
         <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
@@ -30,10 +33,6 @@
     <main>
       {{ content | safe }}
     </main>
-    {#- On phones the icons move from the sidebar to the bottom of the page. #}
-    <footer class="site-footer">
-      {% include "social-links.njk" %}
-    </footer>
   </div>
 </body>
 </html>
