@@ -30,7 +30,11 @@ for (const p of pages) {
   assert.match(current[0][0], new RegExp(`href="${p.url}"`), `current tab should be ${p.url} ${where}`);
 
   assert.match(doc, new RegExp(`<title>${p.title}</title>`), `title ${where}`);
-  assert.ok(doc.includes("Product and engineering at Schoolhouse.world"), `sidebar bio ${where}`);
+  const bio = doc.match(/<p class="sidebar-bio">([\s\S]*?)<\/p>/);
+  assert.ok(bio, `sidebar bio ${where}`);
+  assert.equal(bio[1].replace(/<[^>]+>/g, ""), "Product and engineering at Schoolhouse.world. Formerly exoplanets at MIT.", `bio text ${where}`);
+  assert.match(bio[1], /<a href="https:\/\/schoolhouse\.world"[^>]*>Schoolhouse\.world<\/a>/, `bio links Schoolhouse ${where}`);
+  assert.match(bio[1], /<a href="https:\/\/tess\.mit\.edu"[^>]*>exoplanets at MIT<\/a>/, `bio links TESS ${where}`);
   assert.equal((doc.match(/<h1[\s>]/g) || []).length, 1, `exactly one <h1> ${where}`);
   assert.ok(!doc.includes("<script"), `no <script> ${where}`);
   const css = doc.match(/<link rel="stylesheet" href="\/css\/style\.css\?v=([0-9a-f]{8})">/);
