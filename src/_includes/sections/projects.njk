@@ -1,0 +1,13 @@
+<section class="projects-section" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects</h2>
+  <ul class="projects">
+    {%- for p in projects | rejectattr("hidden") | byDateDesc %}
+    <li>
+      <div class="project">
+        <h3><a href="{{ p.link }}">{{ p.title }}</a></h3>
+        <p>{{ p.summary | mdInline | safe }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

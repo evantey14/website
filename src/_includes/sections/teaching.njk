@@ -1,0 +1,16 @@
+<section class="projects-section" aria-labelledby="teaching-heading">
+  <h2 id="teaching-heading">Teaching</h2>
+  <ul class="projects">
+    {%- for t in teaching %}
+    <li>
+      <div class="project">
+        <h3>{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
+        <p>{{ t.summary | mdInline | safe }}</p>
+        {%- if t.meta %}
+        <p class="meta">{{ t.meta }}</p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
+  <title>{{ title }}{% if title != "Evan Tey" %} · Evan Tey{% endif %}</title>
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/favicon.png">
   {#- Fonts are self-hosted (src/fonts); preload so they start downloading before the CSS is parsed. #}
@@ -12,8 +12,30 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <main>
-    {{ content | safe }}
-  </main>
+  <div class="site">
+    <aside class="sidebar">
+      {%- if page.url == "/" %}
+      <h1 class="sidebar-name"><a href="/">Evan Tey</a></h1>
+      {%- else %}
+      <p class="sidebar-name"><a href="/">Evan Tey</a></p>
+      {%- endif %}
+      <p class="sidebar-bio">Product and engineering at Schoolhouse.world. Formerly exoplanets at MIT.</p>
+      <nav class="tabs" aria-label="Site">
+        {%- for item in nav %}
+        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- endfor %}
+      </nav>
+      <nav class="links" aria-label="Elsewhere">
+        {#- Icons: Font Awesome Free 6.7.2 (CC BY 4.0), inlined so the page loads no icon font. #}
+        <a href="https://github.com/evantey14" aria-label="GitHub">{% include "icons/github.svg" %}</a>
+        <a href="https://www.linkedin.com/in/evantey14/" aria-label="LinkedIn">{% include "icons/linkedin.svg" %}</a>
+        <a href="https://scholar.google.com/citations?user=FFU3yasAAAAJ" aria-label="Google Scholar">{% include "icons/google-scholar.svg" %}</a>
+        <a href="https://twitter.com/evantey14" aria-label="Twitter">{% include "icons/twitter.svg" %}</a>
+      </nav>
+    </aside>
+    <main>
+      {{ content | safe }}
+    </main>
+  </div>
 </body>
 </html>
