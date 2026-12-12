@@ -17,9 +17,9 @@
       {#- Name and icons share a row on phones; on desktop the icons sit under the bio. #}
       <div class="sidebar-head">
         {%- if page.url == "/" %}
-        <h1 class="sidebar-name">Evan Tey</h1>
+        <h1 class="sidebar-name"><a href="/">Evan Tey</a></h1>
         {%- else %}
-        <p class="sidebar-name">Evan Tey</p>
+        <p class="sidebar-name"><a href="/">Evan Tey</a></p>
         {%- endif %}
         {% include "social-links.njk" %}
       </div>

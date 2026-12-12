@@ -5,7 +5,7 @@ title: Teaching
 <ul class="list">
   {%- for t in teaching %}
   <li>
-    <h3>{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
+    <h2>{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h2>
     <p>{{ t.summary | mdInline | safe }}</p>
     {%- if t.meta %}
     <p class="meta">{{ t.meta }}</p>

@@ -4,7 +4,7 @@
   --heading: #2b2f77;   /* headings, project titles */
   --text: #070b34;      /* body text */
   --text-soft: rgba(7, 11, 52, 0.82); /* list summaries */
-  --muted: rgba(7, 11, 52, 0.55);
+  --muted: rgba(7, 11, 52, 0.6);    /* ≥ 4.5:1 contrast on white and on the highlight */
   --faint: rgba(7, 11, 52, 0.08);
   --highlight: #fcf3cf; /* hover + selection */
   --bg: #fff;
@@ -35,7 +35,7 @@ body {
   font: 300 1.0625rem/1.7 "Merriweather", Georgia, serif;
 }
 
-h1, h2, h3, .sidebar-name {
+h1, h2, .sidebar-name {
   font-family: "Lora", Georgia, serif;
   font-weight: 400;
   color: var(--heading);
@@ -44,9 +44,6 @@ h1, h2, h3, .sidebar-name {
 }
 /* Page titles (Projects, Teaching, Research): clearly above item titles, still below the name. */
 main h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
-h2 { font-size: 1.25rem; margin-bottom: 1rem; }
-h3 { font-size: 1.125rem; font-weight: 500; }
-h3 a { color: var(--heading); text-decoration-color: rgba(43, 47, 119, 0.3); }
 
 a {
   color: var(--primary);
@@ -55,7 +52,6 @@ a {
   text-underline-offset: 0.2em;
   border-radius: 2px;
 }
-a:hover { text-decoration-color: currentColor; background: var(--highlight); }
 a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 ::selection { background: var(--highlight); }
 
@@ -73,11 +69,11 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .sidebar-name { font-size: 2rem; line-height: 1.2; }
+.sidebar-name a { color: inherit; text-decoration: none; }  /* links home, but reads as a name */
 .sidebar-bio { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 
 .links { display: flex; gap: 0.25rem; margin-right: -0.3rem; }
 .links a { display: inline-flex; padding: 0.3rem; border-radius: 6px; color: var(--muted); }
-.links a:hover { color: var(--primary); }
 .links svg { height: 1.2rem; width: auto; }
 
 .tabs {
@@ -93,7 +89,6 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   font-size: 0.875rem;
 }
 .tabs a { padding: 0.8rem 0; text-decoration: none; border-radius: 0; }
-.tabs a:hover { background: none; color: var(--heading); }
 .tabs a[aria-current="page"] { color: var(--heading); font-weight: 400; box-shadow: inset 0 -2px var(--primary); }
 
 main { margin-top: 1.75rem; }
@@ -127,8 +122,8 @@ html { scroll-padding-top: 3.5rem; }
     order: 4;
   }
   .tabs a { padding: 0.25rem 0.6rem; border-radius: 4px; }
-  .tabs a:hover { background: var(--highlight); color: var(--primary); }
-  .tabs a[aria-current="page"] { background: var(--highlight); box-shadow: none; }
+  .tabs a[aria-current="page"],
+  .tabs a[aria-current="page"]:hover { background: var(--highlight); box-shadow: none; }
   /* Desktop: unwrap the name row so the icons can sit under the bio. */
   .sidebar-head { display: contents; }
   .sidebar-name { order: 1; }
@@ -147,8 +142,11 @@ html { scroll-padding-top: 3.5rem; }
 .bio p { margin: 0 0 1rem; }
 
 .say-hi { margin-top: 4.5rem; }
+.say-hi h2 { font-size: 1.25rem; margin-bottom: 1rem; }
 
 /* Lists: projects, teaching, papers */
+.list h2 { font-size: 1.125rem; font-weight: 500; }
+.list h2 a { color: var(--heading); text-decoration-color: rgba(43, 47, 119, 0.3); }
 
 .list { list-style: none; margin: 0; padding: 0; }
 
@@ -160,13 +158,22 @@ html { scroll-padding-top: 3.5rem; }
 
 .list p { margin: 0.15rem 0 0; color: var(--text-soft); font-size: 0.9375rem; }
 .list .meta { color: var(--muted); font-size: 0.8125rem; }
-.papers h3 { font-size: 1.0625rem; line-height: 1.4; }
+.papers h2 { font-size: 1.0625rem; line-height: 1.4; }
 .papers .authors { margin: 0.25rem 0 0; }
 .papers .authors b { font-weight: 400; color: var(--text); }
-.papers .meta { margin: 0.2rem 0 0; display: flex; gap: 0.75rem; }
+.papers .meta { margin: 0.2rem 0 0; word-spacing: 0.3em; }  /* room around the · between links */
 .more { margin: 0.75rem 0 0; font-size: 0.9375rem; }
 
 .hi-list { margin: 0 0 1rem; padding-left: 1.25rem; list-style-type: "–  "; }
 .hi-list li::marker { color: var(--primary); }
 .hi-list li { margin: 0.25rem 0; }
 
+/* Hover styles only for devices with a real pointer, so a tapped link doesn't stay highlighted on phones. */
+@media (hover: hover) {
+  a:hover { text-decoration-color: currentColor; background: var(--highlight); }
+  .sidebar-name a:hover { background: none; }
+  .links a:hover { color: var(--primary); }
+  .tabs a:hover { background: none; color: var(--heading); }
+  /* A hovered tab gets an underline, so it never looks like the current (highlighted) tab. */
+  .tabs a:not([aria-current]):hover { text-decoration: underline; text-decoration-color: rgba(43, 47, 119, 0.35); }
+}

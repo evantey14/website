@@ -33,6 +33,8 @@ for (const p of pages) {
   assert.match(bio[1], /<a href="https:\/\/tess\.mit\.edu"[^>]*>exoplanets at MIT<\/a>/, `bio links TESS ${where}`);
   assert.equal((doc.match(/<h1[\s>]/g) || []).length, 1, `exactly one <h1> ${where}`);
   assert.ok(!doc.includes("<script"), `no <script> ${where}`);
+  assert.match(doc, /class="sidebar-name"><a href="\/">Evan Tey<\/a>/, `name links home ${where}`);
+  assert.ok(!doc.includes("<h3"), `no skipped heading levels (items are h2) ${where}`);
   const css = doc.match(/<link rel="stylesheet" href="\/css\/style\.css\?v=([0-9a-f]{8})">/);
   assert.ok(css, `stylesheet link carries a ?v= content hash ${where}`);
   assert.equal(css[1], cssHash, `?v= matches current style.css ${where}`);
@@ -53,6 +55,7 @@ assert.ok(!home.includes("hi@evantey.com"), "no plain-text email");
 assert.ok(html["/projects/"].includes("Model Golf"), "projects lists Model Golf");
 assert.ok(!html["/projects/"].includes("ESPider"), "hidden project stays hidden");
 assert.ok(html["/research/"].includes("All papers on Google Scholar"), "scholar link on research");
+assert.match(html["/research/"], /<\/a> · <a href=/, "paper links have a visible separator");
 assert.ok(html["/teaching/"].includes("MIT Spokes"), "teaching lists MIT Spokes");
 
 console.log("ok");
