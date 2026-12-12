@@ -20,17 +20,17 @@
       <p class="sidebar-name"><a href="/">Evan Tey</a></p>
       {%- endif %}
       <p class="sidebar-bio">Product and engineering at Schoolhouse.world. Formerly exoplanets at MIT.</p>
-      <nav class="tabs" aria-label="Site">
-        {%- for item in nav %}
-        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
-        {%- endfor %}
-      </nav>
       <nav class="links" aria-label="Elsewhere">
         {#- Icons: Font Awesome Free 6.7.2 (CC BY 4.0), inlined so the page loads no icon font. #}
         <a href="https://github.com/evantey14" aria-label="GitHub">{% include "icons/github.svg" %}</a>
         <a href="https://www.linkedin.com/in/evantey14/" aria-label="LinkedIn">{% include "icons/linkedin.svg" %}</a>
         <a href="https://scholar.google.com/citations?user=FFU3yasAAAAJ" aria-label="Google Scholar">{% include "icons/google-scholar.svg" %}</a>
         <a href="https://twitter.com/evantey14" aria-label="Twitter">{% include "icons/twitter.svg" %}</a>
+      </nav>
+      <nav class="tabs" aria-label="Site">
+        {%- for item in nav %}
+        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- endfor %}
       </nav>
     </aside>
     <main>
