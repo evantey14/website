@@ -70,10 +70,8 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
    stuck to the top for the whole page (a sticky element only sticks inside its parent). */
 .sidebar { display: contents; }
 
-.sidebar-name { margin: 0; font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 400; line-height: 1.2; }
-.sidebar-name a { color: var(--heading); text-decoration: none; }
-.sidebar-name a:hover { background: none; }
-.sidebar-bio { margin: 0.4rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+.sidebar-name { margin: 0; font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 400; line-height: 1.2; color: var(--heading); }
+.sidebar-bio { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 
 .links { display: flex; gap: 0.5rem; margin: 0.5rem 0 0 -0.3rem; }
 .links a { display: inline-flex; padding: 0.3rem; border-radius: 6px; color: var(--muted); }
@@ -85,18 +83,23 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   top: 0;
   z-index: 1;
   display: flex;
-  justify-content: space-between;
-  margin: 1.25rem -1.25rem 0;
+  gap: 1.75rem;
+  margin: 0.9rem -1.25rem 0;
   padding: 0 1.25rem;
   background: var(--bg);
-  border-bottom: 1px solid var(--faint);
+  border-bottom: 1px solid rgba(7, 11, 52, 0.12);
   font-size: 0.875rem;
 }
 .tabs a { padding: 0.8rem 0; text-decoration: none; border-radius: 0; }
 .tabs a:hover { background: none; color: var(--heading); }
 .tabs a[aria-current="page"] { color: var(--heading); font-weight: 400; box-shadow: inset 0 -2px var(--primary); }
 
-main { margin-top: 2.5rem; }
+main { margin-top: 1.75rem; }
+
+/* Phones: icons live in a footer instead of the header. */
+.sidebar .links { display: none; }
+.site-footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--faint); }
+.site-footer .links { margin-top: 0; }
 main > :first-child { margin-top: 0; }
 
 /* Keep focused or linked-to content from hiding under the sticky tab row. */
@@ -129,6 +132,8 @@ html { scroll-padding-top: 3.5rem; }
   .tabs a { padding: 0.25rem 0.6rem; border-radius: 4px; }
   .tabs a:hover { background: var(--highlight); color: var(--primary); }
   .tabs a[aria-current="page"] { background: var(--highlight); box-shadow: none; }
+  .sidebar .links { display: flex; }
+  .site-footer { display: none; }
   main { flex: 1; min-width: 0; max-width: 40rem; margin-top: 0; padding-top: 0.4rem; }
 }
 

@@ -15,18 +15,12 @@
   <div class="site">
     <aside class="sidebar">
       {%- if page.url == "/" %}
-      <h1 class="sidebar-name"><a href="/">Evan Tey</a></h1>
+      <h1 class="sidebar-name">Evan Tey</h1>
       {%- else %}
-      <p class="sidebar-name"><a href="/">Evan Tey</a></p>
+      <p class="sidebar-name">Evan Tey</p>
       {%- endif %}
       <p class="sidebar-bio">Product and engineering at Schoolhouse.world. Formerly exoplanets at MIT.</p>
-      <nav class="links" aria-label="Elsewhere">
-        {#- Icons: Font Awesome Free 6.7.2 (CC BY 4.0), inlined so the page loads no icon font. #}
-        <a href="https://github.com/evantey14" aria-label="GitHub">{% include "icons/github.svg" %}</a>
-        <a href="https://www.linkedin.com/in/evantey14/" aria-label="LinkedIn">{% include "icons/linkedin.svg" %}</a>
-        <a href="https://scholar.google.com/citations?user=FFU3yasAAAAJ" aria-label="Google Scholar">{% include "icons/google-scholar.svg" %}</a>
-        <a href="https://twitter.com/evantey14" aria-label="Twitter">{% include "icons/twitter.svg" %}</a>
-      </nav>
+      {% include "social-links.njk" %}
       <nav class="tabs" aria-label="Site">
         {%- for item in nav %}
         <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
@@ -36,6 +30,10 @@
     <main>
       {{ content | safe }}
     </main>
+    {#- On phones the icons move from the sidebar to the bottom of the page. #}
+    <footer class="site-footer">
+      {% include "social-links.njk" %}
+    </footer>
   </div>
 </body>
 </html>
