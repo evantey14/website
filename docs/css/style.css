@@ -143,7 +143,9 @@ html { scroll-padding-top: 3.5rem; }
 /* Projects */
 .projects-section { margin-top: 4.5rem; }
 
-h2, main h1 { font-size: 1.25rem; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+/* Page titles (Projects, Teaching, Research): clearly above item titles, still below the name. */
+main h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
 
 .projects { list-style: none; margin: 0; padding: 0; }
 
