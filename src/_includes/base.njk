@@ -9,7 +9,7 @@
   {#- Fonts are self-hosted (src/fonts); preload so they start downloading before the CSS is parsed. #}
   <link rel="preload" href="/fonts/merriweather-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v={{ cssHash }}">
 </head>
 <body>
   <div class="site">

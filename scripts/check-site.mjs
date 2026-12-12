@@ -33,6 +33,11 @@ for (const p of pages) {
   assert.ok(doc.includes("Product and engineering at Schoolhouse.world"), `sidebar bio ${where}`);
   assert.equal((doc.match(/<h1[\s>]/g) || []).length, 1, `exactly one <h1> ${where}`);
   assert.ok(!doc.includes("<script"), `no <script> ${where}`);
+  const css = doc.match(/<link rel="stylesheet" href="\/css\/style\.css\?v=([0-9a-f]{8})">/);
+  assert.ok(css, `stylesheet link carries a ?v= content hash ${where}`);
+  const { createHash } = await import("node:crypto");
+  const want = createHash("sha256").update(readFileSync("src/css/style.css")).digest("hex").slice(0, 8);
+  assert.equal(css[1], want, `?v= matches current style.css ${where}`);
 
   const tabs = doc.match(/<nav class="tabs"[\s\S]*?<\/nav>/);
   assert.ok(tabs, `nav.tabs present ${where}`);
