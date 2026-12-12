@@ -159,7 +159,8 @@ h3 a { color: var(--heading); text-decoration-color: rgba(43, 47, 119, 0.3); }
 .papers .meta { margin: 0.2rem 0 0; display: flex; gap: 0.75rem; color: var(--muted); font-size: 0.8125rem; }
 .more { margin: 0.75rem 0 0; font-size: 0.9375rem; }
 
-.hi-list { margin: 0 0 1rem; padding-left: 1.25rem; }
+.hi-list { margin: 0 0 1rem; padding-left: 1.25rem; list-style-type: "–  "; }
+.hi-list li::marker { color: var(--primary); }
 .hi-list li { margin: 0.25rem 0; }
 
 /* Only pin the sidebar when the screen is tall enough to show all of it
