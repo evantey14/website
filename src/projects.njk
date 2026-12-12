@@ -3,4 +3,12 @@ layout: base.njk
 title: Projects
 permalink: /projects/
 ---
-{% include "sections/projects.njk" %}
+<h1>Projects</h1>
+<ul class="list">
+  {%- for p in projects | rejectattr("hidden") | byDateDesc %}
+  <li>
+    <h3><a href="{{ p.link }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary | mdInline | safe }}</p>
+  </li>
+  {%- endfor %}
+</ul>

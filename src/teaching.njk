@@ -3,4 +3,15 @@ layout: base.njk
 title: Teaching
 permalink: /teaching/
 ---
-{% include "sections/teaching.njk" %}
+<h1>Teaching</h1>
+<ul class="list">
+  {%- for t in teaching %}
+  <li>
+    <h3>{% if t.link %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
+    <p>{{ t.summary | mdInline | safe }}</p>
+    {%- if t.meta %}
+    <p class="meta">{{ t.meta }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
